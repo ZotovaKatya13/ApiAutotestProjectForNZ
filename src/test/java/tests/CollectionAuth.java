@@ -43,13 +43,7 @@ public class CollectionAuth extends BaseTest {
         System.out.println("5-значный код для логина: " + fiveDigitCode);
 
         // Логин с 5-значным кодом
-        AuthRequest loginRequest = AuthRequest.builder()
-                .code(fiveDigitCode)
-                .deviceUuid("90a0dbc5-91b3-4454-8396-a60362ff3d26")
-                .fz152Accepted(true)
-                .phone("9696791313")
-                .type(1)
-                .build();
+        AuthRequest loginRequest = AuthRequestBuilder.defaultRequest(fiveDigitCode);
 
         AuthSuccess authSuccess = auth.login(loginRequest, AuthSuccess.class);
         Assert.assertNotNull(authSuccess, "Ответ не должен быть null");
