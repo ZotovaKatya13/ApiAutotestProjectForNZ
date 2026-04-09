@@ -26,6 +26,20 @@ public class Auth {
     }
 
     public <T> T login(AuthRequest request, Class<T> expectedClass){
+//        Response response = given()
+//                .log().all()
+//                .contentType(ContentType.JSON)
+//                .accept(ContentType.JSON)
+//                .header("Accept", "application/json")
+//                .body(request)
+//                .when()
+//                .post(constants.AUTH + "/" + constants.LOGIN);
+//        // Логируем полный ответ сервера
+//        response.then().log().all();
+//        // Теперь проверяем статус
+//        response.then().statusCode(200);
+//        return response.as(expectedClass);
+
         return given()
                 .log().all()
                 .contentType(ContentType.JSON)
@@ -35,9 +49,8 @@ public class Auth {
                 .when()
                 .post(constants.AUTH + "/" + constants.LOGIN)
                 .then()
+                .log().all()
                 .statusCode(200)
-                .log()
-                .all()
                 .extract().as(expectedClass);
     }
 }
